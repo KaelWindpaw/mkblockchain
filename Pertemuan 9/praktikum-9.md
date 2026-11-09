@@ -19,3 +19,18 @@ npm init -y
 npm install --save-dev hardhat
 
 8. Menjalankan Hardhat (npx hardhat --init )
+   <img src="hardhat.png" width=50% />
+9. Unduh daan tempatkan FIle snart contract yang sudah dibuat di Remix ke folder COntracts
+
+<img src="contracts.png" width=50% />
+10. Compile Projek dApps dengan perintah (npx hardhat compile)
+
+<img src="compile.png" width=50% />
+
+11. Menjalankan Node untuk mendapatkan aktor dan address (npx hardhat -->node)
+
+<img src="node.png" width=50% />
+
+12. Membuat file deploy.js
+
+<img src="deploy.png" width=50% />
