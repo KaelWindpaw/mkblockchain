@@ -69,4 +69,19 @@ npm install --save-dev hardhat
 
 <img src="KONEKSIBERHASIL.png" width=50% />
 
+20. Hubungkan Contract pada app.js memakai alamat kontrak dari npx deploy.js 
+
+21. Tambah Elemen HTML di index.html
+
+<img src="UpdateHtml.png" width=50% />
+
+22. Melengkapi kode app.js dengan menambahkan function, enum, dan alamat kontrak dari ComLedger.sol
+
+<img src="appUpdate.png" width=50% />
+
+23. Hasil UI Web saat sudah Berhasil
+
+<img src="konekPert10.png" width=50% />
+
+
 
