@@ -48,24 +48,25 @@ Kode terverifikasi dengan status **Exact Match**, nama kontrak `ComLedger`, comp
 
 Sourcify mengonfirmasi runtime bytecode dan creation bytecode cocok byte demi byte. Terlihat juga data deployment: deployer `0x72b21f…7134C8`, blok `12,321,535`.
 
-![Sourcify: exact match](images/sourcify_verif_done.png)
+<img src="sourcify verif done.png" width=50%/>
 
 ### 3.3 Blockscout — Verified (Bytecode Database)
 
-![Blockscout: contract verified](images/Spolia_verif_done.png)
+<img src="Spolia verif done.png" width=50%/>
 
 ## 4. Read Contract di Etherscan
 
 Antarmuka *Read Contract* menampilkan seluruh fungsi baca kontrak, termasuk fungsi tambahan P14 **`dokumenTransaksi`** (nomor 4), selain `getBlock`, `getChainLength`, `verifyChain`, `owner`, `products`, dan lainnya.
 
-![Read Contract: daftar fungsi (bagian atas)](images/etherscanlagi.png)
+<img src="etherscanlagi.png" width=50%/>
 
-![Read Contract: fungsi 1–13](images/readContract.png)
+<img src="readContract.png" width=50%/>
 
-![Read Contract: fungsi 6–19 (termasuk verifyChain)](images/readpt2.png)
+<img src="readpt2.png" width=50%/>
 
 **Bukti pembacaan CID on-chain:** panggil `dokumenTransaksi(2)` di Read Contract, lalu bandingkan hasilnya dengan CID pada Bagian 5.
-**[ISI: tangkapan layar hasil `dokumenTransaksi(2)` → `![dokumenTransaksi(2)](images/nama_file.png)`]**
+<img src="liveFeed.png" width=50%/>
+
 
 ## 5. Dokumen IPFS dan Catatan CID
 
