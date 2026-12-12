@@ -65,6 +65,7 @@ Antarmuka *Read Contract* menampilkan seluruh fungsi baca kontrak, termasuk fung
 <img src="readpt2.png" width=50%/>
 
 **Bukti pembacaan CID on-chain:** panggil `dokumenTransaksi(2)` di Read Contract, lalu bandingkan hasilnya dengan CID pada Bagian 5.
+
 <img src="liveFeed.png" width=50%/>
 
 
