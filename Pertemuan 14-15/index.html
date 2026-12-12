@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dApp ComLedger — Buku Besar Toko Komputer</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+<body>
+<canvas id="salju" aria-hidden="true"></canvas>
+<header>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="bulan" aria-hidden="true"></div>
+  <div class="hero">
+    <div id="gelembung" class="gelembung" role="status">Grrr… hubungkan dompetmu dulu.</div>
+    <svg id="serigala" viewBox="0 0 200 190" role="img" aria-label="Serigala penjaga buku besar">
+      <g id="kepala">
+        <polygon class="telinga" points="42,78 38,20 82,52" />
+        <polygon class="telinga" points="158,78 162,20 118,52" />
+        <polygon class="telinga-dalam" points="48,66 46,36 70,54" />
+        <polygon class="telinga-dalam" points="152,66 154,36 130,54" />
+        <path class="muka" d="M100 30 C145 30 168 62 164 100 C160 132 128 170 100 176 C72 170 40 132 36 100 C32 62 55 30 100 30Z" />
+        <path class="pipi" d="M36 100 C50 112 66 120 84 128 L100 176 C72 170 40 132 36 100Z" />
+        <path class="pipi" d="M164 100 C150 112 134 120 116 128 L100 176 C128 170 160 132 164 100Z" />
+        <path class="moncong" d="M72 112 C84 100 116 100 128 112 C132 138 116 160 100 164 C84 160 68 138 72 112Z" />
+        <g id="rahang"><path class="mulut" d="M84 146 Q100 154 116 146 L112 158 Q100 166 88 158Z" /></g>
+        <ellipse class="hidung" cx="100" cy="116" rx="11" ry="7.5" />
+        <g class="mata"><ellipse cx="72" cy="88" rx="11" ry="8" transform="rotate(14 72 88)"/><ellipse cx="128" cy="88" rx="11" ry="8" transform="rotate(-14 128 88)"/></g>
+        <circle id="pupilKiri" class="pupil" cx="72" cy="88" r="4.6"/>
+        <circle id="pupilKanan" class="pupil" cx="128" cy="88" r="4.6"/>
+        <path class="alis" d="M58 74 L84 80 M142 74 L116 80" />
+      </g>
+    </svg>
+    <h1>dApp ComLedger</h1>
+    <p class="subtitle">Buku besar penjualan toko komputer · dijaga rantai hash, diawasi serigala salju</p>
+  </div>
+</header>
+<nav class="menu">
+  <a href="#seksi-wallet">Wallet</a>
+  <a href="#seksi-ringkasan">Ringkasan</a>
+  <a href="#seksi-katalog">Katalog</a>
+  <a href="#seksi-jual">Penjualan</a>
+  <a href="#seksi-ledger">Buku Besar</a>
+  <a href="#seksi-admin">Admin</a>
+  <a href="#seksi-feed">Live Feed</a>
+  <a href="#seksi-dokumen">Dokumen</a>
+</nav>
+<main>
+  <section class="card" id="seksi-wallet">
+    <h2>Connect Wallet</h2>
+    <button id="btnConnect">Connect Wallet</button>
+    <p>Address: <span id="address" class="mono">-</span></p>
+    <p>Saldo: <span id="saldo">-</span> · Peran: <span id="peran" class="lencana">Belum terhubung</span></p>
+  </section>
+
+  <section class="card" id="seksi-ringkasan">
+    <h2>Ringkasan On-Chain</h2>
+    <div class="stat-grid">
+      <div class="stat"><b id="statBlok">-</b><span>Blok</span></div>
+      <div class="stat"><b id="statValid">-</b><span>Rantai</span></div>
+      <div class="stat"><b id="statProduk">-</b><span>Produk</span></div>
+      <div class="stat"><b id="statAksesori">-</b><span>Aksesori</span></div>
+    </div>
+    <button id="btnRefresh">Refresh Data</button>
+  </section>
+
+  <section class="card" id="seksi-katalog">
+    <h2>Katalog Produk &amp; Aksesori</h2>
+    <p id="elKatalog" class="tx">Katalog dimuat dari kontrak.</p>
+    <div class="tabel-bungkus"><div id="daftarProduk">Memuat…</div></div>
+    <h3>Aksesori</h3>
+    <div id="daftarAksesori"></div>
+    <p><small>Tambah stok: staf aktif. Ubah harga dan aktif/nonaktif: owner.</small></p>
+  </section>
+
+  <section class="card" id="seksi-jual">
+    <h2>Catat Penjualan</h2>
+    <label for="jualPembeli">Nama pembeli</label>
+    <input id="jualPembeli" placeholder="Nama pembeli">
+    <label for="jualLokasi">Lokasi</label>
+    <input id="jualLokasi" placeholder="mis. Cirebon">
+    <label for="pilihProduk">Produk</label>
+    <select id="pilihProduk"></select>
+    <label for="jualQty">Jumlah</label>
+    <input id="jualQty" type="number" min="1" value="1">
+    <label>Aksesori (per unit)</label>
+    <div id="listAksesori" class="chips"></div>
+    <p class="total">Total: <b id="totalPreview">-</b></p>
+    <button id="btnJual">Catat Penjualan</button>
+    <p id="elJual" class="tx">Belum ada penjualan.</p>
+  </section>
+
+  <section class="card" id="seksi-ledger">
+    <h2>Buku Besar (Rantai Blok)</h2>
+    <p id="infoRantai" class="tx">Memuat rantai…</p>
+    <button id="btnVerifikasi">Verifikasi Rantai</button>
+    <p id="elRefund" class="tx">Refund hanya untuk owner.</p>
+    <div id="elLedger" class="rantai"></div>
+  </section>
+
+  <section class="card" id="seksi-admin">
+    <h2>Admin (Owner)</h2>
+    <h3>Tambah produk</h3>
+    <label for="admKat">Kategori</label>
+    <select id="admKat">
+      <option value="0">Motherboard</option><option value="1">CPU</option><option value="2">RAM</option>
+      <option value="3">GPU</option><option value="4">PSU</option><option value="5">Storage</option><option value="6">Lainnya</option>
+    </select>
+    <label for="admNama">Nama produk</label><input id="admNama" placeholder="Nama produk">
+    <label for="admHarga">Harga (Rp)</label><input id="admHarga" type="number" min="1" placeholder="Harga">
+    <label for="admStok">Stok awal</label><input id="admStok" type="number" min="0" value="0">
+    <button id="btnTambahProduk">Tambah Produk</button>
+    <p id="elProduk" class="tx">Belum ada produk ditambahkan.</p>
+
+    <h3>Tambah aksesori</h3>
+    <input id="admAksNama" placeholder="Nama aksesori">
+    <input id="admAksHarga" type="number" min="1" placeholder="Harga (Rp)">
+    <button id="btnTambahAks">Tambah Aksesori</button>
+    <button id="btnSeed" class="sekunder">Muat Katalog Contoh</button>
+    <p id="elAks" class="tx">Belum ada aksesori ditambahkan.</p>
+
+    <h3>Atur staf</h3>
+    <input id="staffAlamat" placeholder="Alamat wallet staf (0x...)">
+    <input id="staffNama" placeholder="Nama staf">
+    <select id="staffPeran"><option value="1">Kasir</option><option value="2">Admin</option></select>
+    <select id="staffAktif"><option value="1">Aktif</option><option value="0">Nonaktif</option></select>
+    <button id="btnStaff">Simpan Staf</button>
+    <p id="elStaff" class="tx">Belum ada perubahan staf.</p>
+
+    <h3>Pindahkan kepemilikan</h3>
+    <input id="ownerBaru" placeholder="Alamat owner baru (0x...)">
+    <button id="btnOwner" class="bahaya">Pindahkan Kepemilikan</button>
+    <p id="elOwner" class="tx">Owner baru mendapat akses penuh.</p>
+  </section>
+
+  <section class="card" id="seksi-feed">
+    <h2>Live Feed &mdash; Event Kontrak</h2>
+    <label for="pilihFeed">Tampilkan event</label>
+    <select id="pilihFeed">
+      <option value="">Semua event</option>
+      <option value="SaleRecorded">SaleRecorded (penjualan)</option>
+      <option value="SaleRefunded">SaleRefunded (refund)</option>
+      <option value="Restocked">Restocked (stok)</option>
+      <option value="PriceChanged">PriceChanged (harga)</option>
+      <option value="DokumenDitautkan">DokumenDitautkan (dokumen)</option>
+    </select>
+    <button id="btnFilterFeed">Tampilkan Feed</button>
+    <div id="elFeed"></div>
+  </section>
+
+  <!-- ===== Pertemuan 14: Dokumen Transaksi (IPFS) ===== -->
+  <section class="card" id="seksi-dokumen">
+    <h2>Dokumen Transaksi (IPFS)</h2>
+    <form id="formDokumen">
+      <label for="pilihDokumenBlok">Transaksi penjualan</label>
+      <select id="pilihDokumenBlok"></select>
+      <label for="inputCid">CID IPFS</label>
+      <input id="inputCid" placeholder="CID IPFS, contoh: bafybei...">
+      <button type="submit" id="btnSimpanDokumen">Simpan CID On-Chain</button>
+    </form>
+    <p id="elSimpanDokumen" class="tx">Belum ada CID disimpan.</p>
+    <button type="button" id="btnMuatDokumen">Tampilkan Dokumen</button>
+    <div id="dokumen"><p>Belum ada dokumen untuk transaksi ini.</p></div>
+    <p><small>Dokumen (nota/bukti) diunggah ke IPFS (Pinata) &mdash; yang disimpan on-chain hanya CID-nya, lewat simpanDokumen. Hanya staf yang mencatat transaksi itu (atau owner) yang boleh menautkan dokumennya. Link di atas selalu berasal dari CID on-chain, bukan hardcode.</small></p>
+  </section>
+</main>
+<footer>Modul Praktikum · Teknologi &amp; Rekayasa Blockchain · UIN Siber Syekh Nurjati Cirebon</footer>
+<script src="app.js"></script>
+</body>
+</html>
