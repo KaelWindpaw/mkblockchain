@@ -42,7 +42,7 @@ Alamat akun uji:
 
 Kode terverifikasi dengan status **Exact Match**, nama kontrak `ComLedger`, compiler v0.8.34, optimizer 200 runs.
 
-<img src="etherscan-verfi-done.png" width=50%/>
+<img src="etherscan verfi done.png" width=50%/>
 
 ### 3.2 Sourcify — Exact Match (runtime & creation bytecode)
 
